@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huepick — палитра из изображения и проверка контраста</title>
+  <meta name="description" content="Палитра из картинки и проверка контраста. Всё работает локально: файл не уходит с вашего компьютера.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top reveal">
+      <div>
+        <p class="kicker">Инструмент · 01</p>
+        <h1>Huepick</h1>
+        <p class="lede">Палитра из картинки и проверка контраста.</p>
+      </div>
+      <a class="repo-link" href="https://github.com/true1ovebf/huepick" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        Код на GitHub
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="grid-2">
+        <div class="card reveal" style="--d:1">
+          <h2>Изображение</h2>
+          <button type="button" class="dropzone" id="dropzone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span class="dz-title">Перетащите картинку сюда</span>
+            <span class="dz-sub">или нажмите, чтобы выбрать файл</span>
+          </button>
+          <div class="loading" id="loadingBox" hidden><span class="spinner" aria-hidden="true"></span>Читаю изображение…</div>
+          <div id="previewBox" hidden>
+            <img id="previewImg" alt="Загруженное изображение">
+            <div class="row">
+              <button type="button" class="btn btn-ghost" id="replaceBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Заменить
+              </button>
+              <button type="button" class="btn btn-ghost" id="removeBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                Убрать
+              </button>
+            </div>
+          </div>
+          <p class="hint">PNG, JPG или WebP. Файл не уходит с вашего компьютера.</p>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+
+        <div class="card reveal" style="--d:2">
+          <h2>Палитра</h2>
+          <div class="palette-row" id="paletteRow" hidden></div>
+          <p class="empty" id="paletteEmpty">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Палитра появится после загрузки картинки.
+          </p>
+          <button type="button" class="btn btn-ghost" id="rebuildBtn" disabled>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            Пересобрать палитру
+          </button>
+        </div>
+      </section>
+
+      <section class="card contrast reveal" style="--d:3">
+        <h2>Контраст</h2>
+        <div class="contrast-grid">
+          <div>
+            <div class="color-control">
+              <span class="cc-label">Текст</span>
+              <input type="color" id="textColor" value="#1B1726" aria-label="Цвет текста">
+              <select id="textSelect" aria-label="Цвет текста из палитры"></select>
+              <input type="text" class="hex-input" id="textHex" value="#1B1726" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX цвета текста">
+            </div>
+            <div class="color-control">
+              <span class="cc-label">Фон</span>
+              <input type="color" id="bgColor" value="#F6F3EE" aria-label="Цвет фона">
+              <select id="bgSelect" aria-label="Цвет фона из палитры"></select>
+              <input type="text" class="hex-input" id="bgHex" value="#F6F3EE" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX цвета фона">
+            </div>
+            <div class="preview" id="contrastPreview">
+              <span class="preview-aa">Aa</span>
+              <span class="preview-normal">Съешь ещё этих мягких французских булок</span>
+              <span class="preview-large">Съешь ещё этих мягких французских булок</span>
+            </div>
+          </div>
+          <div class="contrast-result">
+            <p class="ratio" id="ratioValue">— : 1</p>
+            <div class="badges">
+              <span class="badge" id="badgeAaNormal">AA обычный</span>
+              <span class="badge" id="badgeAaLarge">AA крупный</span>
+              <span class="badge" id="badgeAaaNormal">AAA обычный</span>
+              <span class="badge" id="badgeAaaLarge">AAA крупный</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card reveal" style="--d:4">
+        <div class="card-head">
+          <h2>CSS-переменные</h2>
+          <div class="row">
+            <button type="button" class="btn btn-ghost" id="copyCssBtn" disabled>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Копировать
+            </button>
+            <button type="button" class="btn btn-primary" id="downloadCssBtn" disabled>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скачать .css
+            </button>
+          </div>
+        </div>
+        <pre class="code" id="cssCode" hidden></pre>
+        <p class="empty" id="cssEmpty">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Пока пусто — добавьте изображение.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer reveal" style="--d:5">Идея и дизайн — Александра Сёмкина. Код собран с помощью ИИ в Cursor.</footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
